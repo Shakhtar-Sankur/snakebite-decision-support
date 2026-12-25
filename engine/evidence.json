@@ -1,0 +1,481 @@
+{
+ "_note": "P(feature present at any time during the illness | species). 'src' cites the case series; 'ASSUMED' marks values with no direct source yet (to be replaced by hospital data). Not for clinical use until validated.",
+ "sources": {
+  "A08K": "Ariaratnam et al. 2008 Am J Trop Med Hyg 79:458 (PMID 18784244) - 88 identified common krait vs 674 other identified venomous bites, Sri Lanka",
+  "A08H": "Ariaratnam et al. 2008 Trans R Soc Trop Med Hyg 102:1120 (PMID 18455743) - 302 identified hump-nosed pit viper bites, Sri Lanka",
+  "A09": "Ariaratnam et al. 2009 Am J Trop Med Hyg 81:725 (PMID 19815895) - 860 identified snakes, 762 venomous; syndromic algorithm",
+  "K09": "Kularatne et al. 2009 Trans R Soc Trop Med Hyg 103:924 (PMID 19439335) - 25 proven spectacled cobra bites, Sri Lanka",
+  "K11": "Kularatne et al. 2011 Trans R Soc Trop Med Hyg 105:591 (PMID 21868049) - 26 confirmed saw-scaled viper bites, Jaffna",
+  "K14": "Kularatne et al. 2014 PLoS ONE 9:e90198 (PMC3936006) - 55 proven + 154 suspected Russell's viper bites, Sri Lanka",
+  "S16": "Silva et al. 2016 PLoS Negl Trop Dis (PMC5135039) - 245 authenticated Russell's viper bites, Sri Lanka",
+  "F17": "Faiz et al. 2017 Toxins (PMC5392636) - 70 identified monocled cobra bites, Chittagong, Bangladesh",
+  "SL26": "Snakebite patterns in rural Sri Lanka 2026 (PMC12991362) - 2,202 specimen-authenticated bites, circumstances by species",
+  "P22": "Pal et al. VENOMS 2022 (PMC8896694) - 388 viper envenomings, Puducherry, India (referral hospital)",
+  "R25": "Single-centre Hypnale review 2025 J Emerg Trauma Shock (PMID 40290366) - 41 H. hypnale envenomings, South India",
+  "WHO16": "WHO SEARO Guidelines for the Management of Snakebites, 2nd ed. 2016",
+  "IN17": "India Standard Treatment Guidelines: Management of Snake Bite (MoHFW/NHM)"
+ },
+ "species": {
+  "russells_viper": {
+   "name": "Russell's viper (Daboia russelii)",
+   "family": "viper",
+   "asv_covers": true
+  },
+  "saw_scaled_viper": {
+   "name": "Saw-scaled viper (Echis carinatus)",
+   "family": "viper",
+   "asv_covers": true
+  },
+  "hump_nosed_viper": {
+   "name": "Hump-nosed pit viper (Hypnale spp.)",
+   "family": "viper",
+   "asv_covers": false
+  },
+  "spectacled_cobra": {
+   "name": "Spectacled cobra (Naja naja)",
+   "family": "elapid",
+   "asv_covers": true
+  },
+  "monocled_cobra": {
+   "name": "Monocled cobra (Naja kaouthia)",
+   "family": "elapid",
+   "asv_covers": "partial"
+  },
+  "common_krait": {
+   "name": "Common krait (Bungarus caeruleus)",
+   "family": "elapid",
+   "asv_covers": true
+  },
+  "non_venomous": {
+   "name": "Non-venomous snake or dry bite",
+   "family": "none",
+   "asv_covers": null
+  }
+ },
+ "features": {
+  "sleeping_on_floor": {
+   "label": "Bitten while sleeping on the floor/ground",
+   "p": {
+    "common_krait": [
+     0.97,
+     "A08K 100% (smoothed)"
+    ],
+    "russells_viper": [
+     0.011,
+     "SL26 8/724"
+    ],
+    "hump_nosed_viper": [
+     0.016,
+     "SL26 15/965"
+    ],
+    "spectacled_cobra": [
+     0.033,
+     "SL26 2/60"
+    ],
+    "monocled_cobra": [
+     0.033,
+     "ASSUMED = spectacled cobra"
+    ],
+    "saw_scaled_viper": [
+     0.02,
+     "ASSUMED"
+    ],
+    "non_venomous": [
+     0.036,
+     "SL26 11/304"
+    ]
+   }
+  },
+  "indoors": {
+   "label": "Bitten indoors",
+   "p": {
+    "common_krait": [
+     0.615,
+     "SL26 59/96"
+    ],
+    "russells_viper": [
+     0.057,
+     "SL26 41/721"
+    ],
+    "hump_nosed_viper": [
+     0.182,
+     "SL26 176/965"
+    ],
+    "spectacled_cobra": [
+     0.288,
+     "SL26 17/59"
+    ],
+    "monocled_cobra": [
+     0.288,
+     "ASSUMED = spectacled cobra"
+    ],
+    "saw_scaled_viper": [
+     0.15,
+     "ASSUMED (K11: 31% within or near compound)"
+    ],
+    "non_venomous": [
+     0.537,
+     "SL26 159/296"
+    ]
+   }
+  },
+  "bite_on_hand": {
+   "label": "Bite on hand/finger",
+   "p": {
+    "common_krait": [
+     0.245,
+     "SL26 23/94"
+    ],
+    "russells_viper": [
+     0.042,
+     "SL26 30/724"
+    ],
+    "hump_nosed_viper": [
+     0.346,
+     "SL26 338/976"
+    ],
+    "spectacled_cobra": [
+     0.355,
+     "SL26 22/62"
+    ],
+    "monocled_cobra": [
+     0.355,
+     "ASSUMED = spectacled cobra"
+    ],
+    "saw_scaled_viper": [
+     0.31,
+     "K11 fingers 8/26"
+    ],
+    "non_venomous": [
+     0.186,
+     "SL26 58/312"
+    ]
+   }
+  },
+  "local_swelling": {
+   "label": "Swelling at the bite site",
+   "p": {
+    "common_krait": [
+     0.09,
+     "A08K 9%"
+    ],
+    "russells_viper": [
+     0.919,
+     "K14 192/209"
+    ],
+    "hump_nosed_viper": [
+     0.91,
+     "A08H 276/302"
+    ],
+    "spectacled_cobra": [
+     0.8,
+     "K09 local reactions 20/25"
+    ],
+    "monocled_cobra": [
+     0.8,
+     "ASSUMED = spectacled cobra"
+    ],
+    "saw_scaled_viper": [
+     0.73,
+     "K11 19/26"
+    ],
+    "non_venomous": [
+     0.15,
+     "ASSUMED"
+    ]
+   }
+  },
+  "necrosis_blisters": {
+   "label": "Blistering or blackening (necrosis) at the bite",
+   "p": {
+    "common_krait": [
+     0.01,
+     "ASSUMED"
+    ],
+    "russells_viper": [
+     0.076,
+     "P22 surgical debridement 19/248"
+    ],
+    "hump_nosed_viper": [
+     0.16,
+     "A08H 48/302"
+    ],
+    "spectacled_cobra": [
+     0.32,
+     "K09 severe necrosis 8/25"
+    ],
+    "monocled_cobra": [
+     0.32,
+     "ASSUMED = spectacled cobra"
+    ],
+    "saw_scaled_viper": [
+     0.04,
+     "K11 1/26 haemorrhagic blisters"
+    ],
+    "non_venomous": [
+     0.01,
+     "ASSUMED"
+    ]
+   }
+  },
+  "incoagulable_20wbct": {
+   "label": "20-minute whole-blood clotting test: blood not clotted",
+   "p": {
+    "common_krait": [
+     0.02,
+     "ASSUMED"
+    ],
+    "russells_viper": [
+     0.761,
+     "K14 159/209"
+    ],
+    "hump_nosed_viper": [
+     0.39,
+     "A08H 117/302"
+    ],
+    "spectacled_cobra": [
+     0.05,
+     "ASSUMED (K09 reports 12% but says it needs verification)"
+    ],
+    "monocled_cobra": [
+     0.03,
+     "ASSUMED"
+    ],
+    "saw_scaled_viper": [
+     0.92,
+     "K11 24/26"
+    ],
+    "non_venomous": [
+     0.01,
+     "ASSUMED"
+    ]
+   }
+  },
+  "spontaneous_bleeding": {
+   "label": "Bleeding from gums, urine, vomit or old wounds",
+   "p": {
+    "common_krait": [
+     0.01,
+     "ASSUMED"
+    ],
+    "russells_viper": [
+     0.3,
+     "ASSUMED"
+    ],
+    "hump_nosed_viper": [
+     0.18,
+     "A08H 55/302"
+    ],
+    "spectacled_cobra": [
+     0.01,
+     "ASSUMED"
+    ],
+    "monocled_cobra": [
+     0.01,
+     "ASSUMED"
+    ],
+    "saw_scaled_viper": [
+     0.12,
+     "K11 3/26"
+    ],
+    "non_venomous": [
+     0.005,
+     "ASSUMED"
+    ]
+   }
+  },
+  "ptosis_paralysis": {
+   "label": "Drooping eyelids, double vision, slurred speech or weakness",
+   "p": {
+    "common_krait": [
+     0.85,
+     "ASSUMED from A08K 64% respiratory paralysis + Kularatne 2002 48% ventilated"
+    ],
+    "russells_viper": [
+     0.699,
+     "K14 146/209 (Sri Lanka/South India only, see region)"
+    ],
+    "hump_nosed_viper": [
+     0.005,
+     "ASSUMED"
+    ],
+    "spectacled_cobra": [
+     0.36,
+     "K09 9/25"
+    ],
+    "monocled_cobra": [
+     0.83,
+     "F17 ptosis 83%"
+    ],
+    "saw_scaled_viper": [
+     0.005,
+     "ASSUMED"
+    ],
+    "non_venomous": [
+     0.005,
+     "ASSUMED"
+    ]
+   }
+  },
+  "abdominal_pain": {
+   "label": "Abdominal pain",
+   "p": {
+    "common_krait": [
+     0.91,
+     "A08K 91%"
+    ],
+    "russells_viper": [
+     0.795,
+     "K14 79.5%"
+    ],
+    "hump_nosed_viper": [
+     0.1,
+     "A08K other species 10%"
+    ],
+    "spectacled_cobra": [
+     0.1,
+     "A08K other species 10%"
+    ],
+    "monocled_cobra": [
+     0.1,
+     "ASSUMED"
+    ],
+    "saw_scaled_viper": [
+     0.1,
+     "A08K other species 10%"
+    ],
+    "non_venomous": [
+     0.05,
+     "ASSUMED"
+    ]
+   }
+  },
+  "kidney_injury": {
+   "label": "Very little urine / dark urine / kidney failure",
+   "p": {
+    "common_krait": [
+     0.01,
+     "ASSUMED"
+    ],
+    "russells_viper": [
+     0.187,
+     "K14 39/209 (India referral series P22: 64%)"
+    ],
+    "hump_nosed_viper": [
+     0.1,
+     "A08H 10%"
+    ],
+    "spectacled_cobra": [
+     0.01,
+     "ASSUMED"
+    ],
+    "monocled_cobra": [
+     0.01,
+     "ASSUMED"
+    ],
+    "saw_scaled_viper": [
+     0.04,
+     "K11 1/26"
+    ],
+    "non_venomous": [
+     0.002,
+     "ASSUMED"
+    ]
+   }
+  }
+ },
+ "regions": {
+  "_note": "Which species occur. Relative weights are ASSUMED until Indian hospital counts are added; 0 = not found there. Russell's viper neurotoxicity occurs in Sri Lanka and South India (WHO16 syndrome 2/5); elsewhere ptosis probability is reduced.",
+  "south_west_ghats": {
+   "label": "Kerala / coastal Karnataka / Western Ghats",
+   "w": {
+    "russells_viper": 3,
+    "saw_scaled_viper": 1,
+    "hump_nosed_viper": 3,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 0,
+    "common_krait": 1,
+    "non_venomous": 4
+   },
+   "rv_neuro": true
+  },
+  "south": {
+   "label": "Tamil Nadu / Andhra / Telangana / interior Karnataka / Puducherry",
+   "w": {
+    "russells_viper": 3,
+    "saw_scaled_viper": 2,
+    "hump_nosed_viper": 0,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 0,
+    "common_krait": 1,
+    "non_venomous": 4
+   },
+   "rv_neuro": true
+  },
+  "west_dry": {
+   "label": "Maharashtra / Gujarat / Rajasthan / Madhya Pradesh",
+   "w": {
+    "russells_viper": 2,
+    "saw_scaled_viper": 3,
+    "hump_nosed_viper": 0,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 0,
+    "common_krait": 1,
+    "non_venomous": 4
+   },
+   "rv_neuro": false
+  },
+  "north": {
+   "label": "UP / Bihar / Punjab / Haryana / Uttarakhand",
+   "w": {
+    "russells_viper": 2,
+    "saw_scaled_viper": 1,
+    "hump_nosed_viper": 0,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 0,
+    "common_krait": 2,
+    "non_venomous": 4
+   },
+   "rv_neuro": false
+  },
+  "east": {
+   "label": "West Bengal / Odisha / Jharkhand / Assam",
+   "w": {
+    "russells_viper": 2,
+    "saw_scaled_viper": 0,
+    "hump_nosed_viper": 0,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 1,
+    "common_krait": 2,
+    "non_venomous": 4
+   },
+   "rv_neuro": false
+  },
+  "sri_lanka": {
+   "label": "Sri Lanka (validation data region)",
+   "w": {
+    "russells_viper": 737,
+    "saw_scaled_viper": 20,
+    "hump_nosed_viper": 988,
+    "spectacled_cobra": 62,
+    "monocled_cobra": 0,
+    "common_krait": 101,
+    "non_venomous": 314
+   },
+   "rv_neuro": true
+  },
+  "india_unknown": {
+   "label": "India, region not stated",
+   "w": {
+    "russells_viper": 3,
+    "saw_scaled_viper": 1.5,
+    "hump_nosed_viper": 0.5,
+    "spectacled_cobra": 1,
+    "monocled_cobra": 0.3,
+    "common_krait": 1.5,
+    "non_venomous": 4
+   },
+   "rv_neuro": false
+  }
+ }
+}
